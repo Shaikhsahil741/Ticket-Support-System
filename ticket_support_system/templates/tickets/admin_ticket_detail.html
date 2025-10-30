@@ -1,0 +1,46 @@
+{% extends 'base.html' %}
+{% block content %}
+<div class="card shadow-sm p-4">
+  <h2 class="mb-3">Admin — Ticket #{{ ticket.id }}: {{ ticket.title }}</h2>
+  <p><strong>User:</strong> {{ ticket.user.username }}</p>
+  <p><strong>Category:</strong> {{ ticket.category }}</p>
+  <p><strong>Priority:</strong> {{ ticket.priority }}</p>
+  <p><strong>Description:</strong></p>
+  <div class="border p-3 mb-3">{{ ticket.description }}</div>
+
+  {% if ticket.attachment %}
+  <p><strong>Attachment:</strong> <a href="{{ ticket.attachment.url }}" target="_blank">Download</a></p>
+  {% endif %}
+
+  <p><strong>Current Status:</strong> <span class="badge bg-warning text-dark">{{ ticket.status }}</span></p>
+
+  <form method="POST" class="row g-3 align-items-center mt-3 mb-3">
+    {% csrf_token %}
+    <div class="col-md-6">
+      <select name="status" class="form-select">
+        {% for value,label in status_choices %}
+          <option value="{{ value }}" {% if ticket.status == value %}selected{% endif %}>{{ label }}</option>
+        {% endfor %}
+      </select>
+    </div>
+    <div class="col-md-2">
+      <button type="submit" class="btn btn-success w-100">Update Status</button>
+    </div>
+    <div class="col-md-4 text-end">
+      <a class="btn btn-secondary" href="{% url 'admin_dashboard' %}">Back to Dashboard</a>
+    </div>
+  </form>
+
+  <hr />
+  <h4>Activity Log</h4>
+  <ul class="list-group">
+    {% for log in logs %}
+      <li class="list-group-item">
+        {{ log.timestamp|date:"d M Y H:i" }} — <strong>{{ log.user.username }}</strong> — {{ log.action }}
+      </li>
+    {% empty %}
+      <li class="list-group-item">No activity yet.</li>
+    {% endfor %}
+  </ul>
+</div>
+{% endblock %}

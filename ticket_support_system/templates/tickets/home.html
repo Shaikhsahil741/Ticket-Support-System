@@ -1,0 +1,55 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<div class="text-center mt-5 p-5 bg-white shadow-lg rounded-lg">
+  <h1 class="display-4 mb-4 text-primary">🎫 Ticket Support System</h1>
+
+  {% if user.is_authenticated %}
+  <p class="lead mb-5">Welcome back, {{ user.username }}. Where would you like to go?</p>
+
+  <div class="row justify-content-center g-3">
+    <div class="col-md-5">
+      <div class="card h-100 border-primary shadow-sm">
+        <div class="card-body">
+          <h5 class="card-title text-primary">User Actions</h5>
+          <p class="card-text text-muted">Manage your existing support requests or submit a new one.</p>
+          <a href="{% url 'ticket_list' %}" class="btn btn-primary w-100 mb-2">
+            <i class="bi bi-list-task"></i> My Tickets
+          </a>
+          <a href="{% url 'ticket_create' %}" class="btn btn-outline-primary w-100">
+            <i class="bi bi-plus-circle"></i> Create New Ticket
+          </a>
+        </div>
+      </div>
+    </div>
+
+    {% if user.is_staff %}
+    <div class="col-md-5">
+      <div class="card h-100 border-danger shadow-sm">
+        <div class="card-body">
+          <h5 class="card-title text-danger">Admin Panel</h5>
+          <p class="card-text text-muted">Access the centralized dashboard to manage all system tickets.</p>
+          <a href="{% url 'admin_dashboard' %}" class="btn btn-danger w-100">
+            <i class="bi bi-gear-fill"></i> Go to Admin Dashboard
+          </a>
+        </div>
+      </div>
+    </div>
+    {% endif %}
+  </div>
+
+  {% else %}
+  <p class="lead">
+    Get the help you need quickly and efficiently. Please log in or register to submit a new support ticket.
+  </p>
+  <div class="mt-4">
+    <a href="{% url 'login' %}" class="btn btn-success btn-lg me-3 shadow-sm">
+      <i class="bi bi-box-arrow-in-right"></i> Login
+    </a>
+    <a href="{% url 'register' %}" class="btn btn-outline-secondary btn-lg shadow-sm">
+      <i class="bi bi-person-plus"></i> Register
+    </a>
+  </div>
+  {% endif %}
+</div>
+{% endblock %}

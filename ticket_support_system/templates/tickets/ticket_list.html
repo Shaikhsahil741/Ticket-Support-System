@@ -1,0 +1,38 @@
+{% extends 'base.html' %} {% block content %}
+<div class="card shadow-sm p-4">
+  <h2 class="mb-4">Your Tickets</h2>
+
+  {% if tickets %}
+  <div class="table-responsive">
+    <table class="table table-bordered table-striped">
+      <thead class="table-dark">
+        <tr>
+          <th>Title</th>
+          <th>Category</th>
+          <th>Priority</th>
+          <th>Status</th>
+          <th>Created At</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for ticket in tickets %}
+        <tr>
+          <td>
+            <a href="{% url 'ticket_detail' ticket.id %}">{{ ticket.title }}</a>
+          </td>
+          <td>{{ ticket.category }}</td>
+          <td>{{ ticket.priority }}</td>
+          <td>{{ ticket.status }}</td>
+          <td>{{ ticket.created_at|date:"d M Y H:i" }}</td>
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+  {% else %}
+  <p class="text-muted">
+    No tickets found. <a href="{% url 'ticket_create' %}">Create a ticket</a>
+  </p>
+  {% endif %}
+</div>
+{% endblock %}

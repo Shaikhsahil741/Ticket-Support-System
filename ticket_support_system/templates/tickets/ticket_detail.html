@@ -1,0 +1,42 @@
+{% extends 'base.html' %} {% block content %}
+<h2>{{ ticket.title }}</h2>
+<p><strong>Category:</strong> {{ ticket.category }}</p>
+<p><strong>Priority:</strong> {{ ticket.priority }}</p>
+<p><strong>Status:</strong> {{ ticket.status }}</p>
+<p><strong>Description:</strong> {{ ticket.description }}</p>
+
+<hr />
+<h4>Replies</h4>
+<div>
+  {% for reply in replies %}
+  <div class="border p-2 mb-2">
+    <strong>{{ reply.user.username }}</strong> at {{ reply.created_at }}:
+    <p>{{ reply.message }}</p>
+  </div>
+  {% empty %}
+  <p>No replies yet.</p>
+  {% endfor %}
+</div>
+
+<form method="POST">
+  {% csrf_token %}
+  <textarea
+    name="message"
+    class="form-control"
+    placeholder="Write your reply..."
+    required
+  ></textarea
+  ><br />
+  <button class="btn btn-primary" type="submit">Submit Reply</button>
+</form>
+
+<hr />
+<h4>Activity Logs</h4>
+<ul>
+  {% for log in logs %}
+  <li>{{ log.timestamp }} - {{ log.user.username }} - {{ log.action }}</li>
+  {% empty %}
+  <li>No logs yet.</li>
+  {% endfor %}
+</ul>
+{% endblock %}
